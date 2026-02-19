@@ -26,7 +26,7 @@ module Subflag
         end
 
         def metadata
-          { name: "Subflag Memory Provider" }
+          OpenFeature::SDK::Provider::ProviderMetadata.new(name: "Subflag Memory Provider")
         end
 
         def init; end

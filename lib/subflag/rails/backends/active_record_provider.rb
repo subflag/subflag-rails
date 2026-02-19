@@ -32,7 +32,7 @@ module Subflag
       #
       class ActiveRecordProvider
         def metadata
-          { name: "Subflag ActiveRecord Provider" }
+          OpenFeature::SDK::Provider::ProviderMetadata.new(name: "Subflag ActiveRecord Provider")
         end
 
         def init; end
