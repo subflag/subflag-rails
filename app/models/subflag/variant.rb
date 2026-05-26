@@ -22,7 +22,6 @@ module Subflag
 
     def value_matches_flag_value_type
       return if flag.nil? || value.nil?
-
       return if value_matches_type?(flag.value_type)
 
       errors.add(:value, "must match flag value_type (#{flag.value_type})")
@@ -32,8 +31,8 @@ module Subflag
       case type
       when "boolean" then [true, false].include?(value)
       when "string"  then value.is_a?(String)
-      when "integer" then value.is_a?(Integer) && !value.is_a?(TrueClass) && !value.is_a?(FalseClass)
-      when "double"  then value.is_a?(Numeric) && !value.is_a?(TrueClass) && !value.is_a?(FalseClass)
+      when "integer" then value.is_a?(Integer) && ![true, false].include?(value)
+      when "double"  then value.is_a?(Numeric) && ![true, false].include?(value)
       when "object"  then value.is_a?(Hash) || value.is_a?(Array)
       else false
       end

@@ -37,18 +37,22 @@ RSpec.describe Subflag::Flag, :ar do
 
     it "requires exactly one default variant" do
       flag = build_flag
-      with_variants(flag,
-                    { name: "on",  value: true,  is_default: false },
-                    { name: "off", value: false, is_default: false })
+      with_variants(
+        flag,
+        { name: "on",  value: true,  is_default: false },
+        { name: "off", value: false, is_default: false },
+      )
       expect(flag).not_to be_valid
       expect(flag.errors[:variants]).to include("must have a default variant")
     end
 
     it "rejects more than one default variant" do
       flag = build_flag
-      with_variants(flag,
-                    { name: "on",  value: true,  is_default: true },
-                    { name: "off", value: false, is_default: true })
+      with_variants(
+        flag,
+        { name: "on",  value: true,  is_default: true },
+        { name: "off", value: false, is_default: true },
+      )
       expect(flag).not_to be_valid
       expect(flag.errors[:variants]).to include("must have exactly one default variant")
     end
@@ -66,9 +70,11 @@ RSpec.describe Subflag::Flag, :ar do
 
     it "is valid with a default variant" do
       flag = build_flag
-      with_variants(flag,
-                    { name: "on",  value: true,  is_default: true },
-                    { name: "off", value: false, is_default: false })
+      with_variants(
+        flag,
+        { name: "on",  value: true,  is_default: true },
+        { name: "off", value: false, is_default: false },
+      )
       expect(flag).to be_valid
     end
   end
@@ -76,9 +82,11 @@ RSpec.describe Subflag::Flag, :ar do
   describe "associations" do
     let(:flag) do
       build_flag.tap do |f|
-        with_variants(f,
-                      { name: "on",  value: true,  is_default: true },
-                      { name: "off", value: false, is_default: false })
+        with_variants(
+          f,
+          { name: "on",  value: true,  is_default: true },
+          { name: "off", value: false, is_default: false },
+        )
         f.save!
       end
     end

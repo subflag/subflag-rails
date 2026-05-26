@@ -8,7 +8,7 @@ RSpec.describe Subflag::Variant, :ar do
       key: "f_#{type}",
       name: "F #{type}",
       value_type: type,
-      variants_attributes: [{ name: "seed", value: seed_for(type), is_default: true }],
+      variants_attributes: [{ name: "seed", value: seed_for(type), is_default: true }]
     )
   end
 
@@ -32,7 +32,11 @@ RSpec.describe Subflag::Variant, :ar do
 
       it "rejects a non-matching value for #{type}" do
         flag = flag_with_type(type)
-        bad = type == "boolean" ? "true" : (type == "string" ? 1 : "wrong")
+        bad = case type
+              when "boolean" then "true"
+              when "string"  then 1
+              else "wrong"
+              end
         v = flag.variants.build(name: "second", value: bad)
         expect(v).not_to be_valid
         expect(v.errors[:value]).to include(/must match flag value_type/)

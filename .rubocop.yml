@@ -1,0 +1,58 @@
+AllCops:
+  TargetRubyVersion: 3.2
+  NewCops: disable
+  SuggestExtensions: false
+  Exclude:
+    - "bin/**/*"
+    - "tmp/**/*"
+    - "vendor/**/*"
+    - "**/*.tt"
+    - "**/*.erb"
+    - "Gemfile.lock"
+    # v0 code scheduled for deletion (PLAN §7). Re-enable when removed.
+    - "lib/subflag/rails/**/*"
+    - "lib/generators/subflag/install_generator.rb"
+    - "lib/generators/subflag/templates/create_subflag_flags.rb.tt"
+    - "app/controllers/**/*"
+    - "app/views/**/*"
+    - "spec/subflag/rails/**/*"
+
+# Pure-style departments are noise when an LLM is the only author.
+# Keep Lint (bug detection) and Metrics (design feedback) on.
+Style:
+  Enabled: false
+
+Layout:
+  Enabled: false
+
+Naming:
+  Enabled: false
+
+Gemspec:
+  Enabled: false
+
+Bundler:
+  Enabled: false
+
+# Re-enable specific cops that earn their keep.
+Layout/LineLength:
+  Enabled: true
+  Max: 120
+
+Style/FrozenStringLiteralComment:
+  Enabled: true
+  EnforcedStyle: always
+
+Metrics/BlockLength:
+  Exclude:
+    - "spec/**/*"
+    - "*.gemspec"
+
+Metrics/MethodLength:
+  Max: 25
+
+Metrics/AbcSize:
+  Max: 25
+
+Metrics/ClassLength:
+  Max: 200
