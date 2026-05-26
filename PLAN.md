@@ -329,7 +329,8 @@ The big one. Cut line for v1.0 is: "client app can fully migrate off v0 onto thi
 - HTTP API: `GET /subflag/values_for_user`, `POST /subflag/values_for_context`
 - Auth delegation hook
 - Migration of the client app (manual + one-off script for email-list segments)
-- Mine SaaS targeting test cases into Ruby specs (highest-leverage prep work, do first)
+- [done] Mine SaaS targeting test cases into Ruby specs (highest-leverage prep work, do first)
+  - In-memory targeting engine + flag evaluator landed alongside this as pure-Ruby POROs at `lib/subflag/targeting/`. Multi-variant flag, reusable-segment, and AND/OR/percentage-rollout logic exist as `Data.define` value objects with 56 passing specs. **Schema/AR-model/UI for these are still open** — the engine is just shaped to be wired up to AR (duck-types on `.rules`, etc.).
 
 Out of scope for v1.0.0: context overrides, eval logging, counters, tags, audit, JSON value editor improvements.
 
@@ -437,12 +438,12 @@ No staged rollout. No feature flag for the flag system. (Tempting; resist.)
 
 GitHub Actions matrix:
 - **Rails:** 7.0, 7.1, 7.2, 8.0 (drops 6.1 — EOL'd, not worth carrying)
-- **Ruby:** 3.1, 3.2, 3.3, 3.4
+- **Ruby:** 3.2, 3.3, 3.4 (drops 3.1 — EOL'd March 2025; targeting engine uses `Data.define` which requires 3.2+)
 
 Use the `appraisal` gem to manage per-Rails-version Gemfiles.
 
 Update `gemspec`:
-- `spec.required_ruby_version = ">= 3.1.0"` (current — keep)
+- `spec.required_ruby_version = ">= 3.2.0"` (bumped from `>= 3.1.0` for `Data.define`)
 - `spec.add_dependency "railties", ">= 7.0"` (bump from `>= 6.1`)
 - `spec.add_dependency "actionview", ">= 7.0"` (bump from `>= 6.1`)
 
